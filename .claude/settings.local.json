@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws sts get-caller-identity:*)",
+      "Bash(aws iam get-role:*)",
+      "Bash(aws s3 ls:*)",
+      "Bash(aws s3 mb:*)",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -m pip install:*)",
+      "Bash(python3:*)",
+      "Bash(source:*)",
+      "Bash(AWS_PROFILE=saml python3:*)",
+      "Bash(aws sagemaker describe-training-job:*)",
+      "Bash(tee:*)",
+      "Bash(aws sagemaker list-training-jobs:*)",
+      "Bash(aws sagemaker stop-training-job:*)",
+      "Bash(AWS_PROFILE=saml aws sagemaker:*)",
+      "Bash(AWS_PROFILE=saml aws ecr describe-repositories:*)",
+      "Bash(AWS_PROFILE=saml aws s3 cp:*)",
+      "Bash(tar:*)",
+      "Bash(AWS_PROFILE=saml aws s3:*)",
+      "Bash(chmod:*)",
+      "Bash(python scripts/evaluate.py:*)",
+      "Bash(AWS_PROFILE=saml python scripts/evaluate_endpoint.py:*)",
+      "Bash(AWS_PROFILE=saml python:*)"
+    ]
+  }
+}

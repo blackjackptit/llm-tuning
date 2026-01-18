@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "Hotel LLM Endpoint",
+    "description": "Test collection for Hotel LLM SageMaker endpoint",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "endpoint_name",
+      "value": "hotel-llm-endpoint-20260117-142933",
+      "type": "string"
+    },
+    {
+      "key": "region",
+      "value": "eu-central-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Invoke Hotel Assistant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\n{{query}}\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        },
+        "description": "Invoke the Hotel LLM endpoint with a guest query"
+      },
+      "response": []
+    },
+    {
+      "name": "Room Availability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\nDo you have any rooms available for tonight?\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Breakfast Time",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\nWhat time is breakfast served?\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Room Service",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\nCan I order room service?\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Spa Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\nI would like to book a spa treatment for tomorrow\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Airport Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"inputs\": \"### Instruction:\\nYou are a hotel receptionist. Help the guest with their request.\\n\\n### Input:\\nI need an airport transfer at 6 AM tomorrow\\n\\n### Response:\\n\",\n  \"parameters\": {\n    \"max_new_tokens\": 200,\n    \"temperature\": 0.7,\n    \"do_sample\": true\n  }\n}"
+        },
+        "url": {
+          "raw": "https://runtime.sagemaker.{{region}}.amazonaws.com/endpoints/{{endpoint_name}}/invocations",
+          "protocol": "https",
+          "host": [
+            "runtime",
+            "sagemaker",
+            "{{region}}",
+            "amazonaws",
+            "com"
+          ],
+          "path": [
+            "endpoints",
+            "{{endpoint_name}}",
+            "invocations"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "awsv4",
+    "awsv4": [
+      {
+        "key": "region",
+        "value": "{{region}}",
+        "type": "string"
+      },
+      {
+        "key": "service",
+        "value": "sagemaker",
+        "type": "string"
+      },
+      {
+        "key": "accessKey",
+        "value": "{{aws_access_key}}",
+        "type": "string"
+      },
+      {
+        "key": "secretKey",
+        "value": "{{aws_secret_key}}",
+        "type": "string"
+      },
+      {
+        "key": "sessionToken",
+        "value": "{{aws_session_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set default query if not provided",
+          "if (!pm.variables.get('query')) {",
+          "    pm.variables.set('query', 'What services do you offer at the hotel?');",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status code is 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test('Response contains generated text', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.be.an('array');",
+          "    pm.expect(jsonData[0]).to.have.property('generated_text');",
+          "});",
+          "",
+          "// Extract and display the response",
+          "const jsonData = pm.response.json();",
+          "if (jsonData && jsonData[0] && jsonData[0].generated_text) {",
+          "    const fullText = jsonData[0].generated_text;",
+          "    const response = fullText.split('### Response:\\n').pop().split('###')[0].trim();",
+          "    console.log('Hotel Assistant Response:', response);",
+          "}"
+        ]
+      }
+    }
+  ]
+}

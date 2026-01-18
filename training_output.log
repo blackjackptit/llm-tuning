@@ -1,0 +1,10 @@
+usage: build_sagemaker.py [-h] --role ROLE --bucket BUCKET [--region REGION]
+                          [--train-data TRAIN_DATA] [--model-name MODEL_NAME]
+                          [--instance-type INSTANCE_TYPE]
+                          [--inference-instance-type INFERENCE_INSTANCE_TYPE]
+                          [--epochs EPOCHS] [--batch-size BATCH_SIZE]
+                          [--learning-rate LEARNING_RATE]
+                          [--quantization {4bit,8bit,none}] [--skip-training]
+                          [--model-artifact MODEL_ARTIFACT] [--skip-deploy]
+                          [--job-name JOB_NAME]
+build_sagemaker.py: error: unrecognized arguments:        

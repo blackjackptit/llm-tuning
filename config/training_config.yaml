@@ -1,0 +1,52 @@
+# LLM Fine-Tuning Configuration
+
+model:
+  name: "meta-llama/Llama-3.2-1B"
+  quantization: "4bit"  # Options: "4bit", "8bit", "none"
+  use_flash_attention: false
+  trust_remote_code: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  output_dir: "outputs"
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_seq_length: 2048
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 100
+  save_total_limit: 3
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  optim: "paged_adamw_32bit"
+  lr_scheduler_type: "cosine"
+  seed: 42
+
+data:
+  train_file: "data/train.jsonl"
+  eval_file: "data/eval.jsonl"
+  text_column: "text"
+  max_samples: null  # Set to limit dataset size for testing
+
+wandb:
+  enabled: false
+  project: "llm-tuning"
+  run_name: null  # Auto-generated if null
